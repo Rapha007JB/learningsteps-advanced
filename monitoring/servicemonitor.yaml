@@ -1,0 +1,20 @@
+# Tells Prometheus to scrape the /metrics endpoint of the LearningSteps API.
+# Applied manually once (the CI/CD deploy account has no rights on this resource type).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: learningsteps-api
+  namespace: learningsteps
+  labels:
+    app: learningsteps-api
+spec:
+  selector:
+    matchLabels:
+      app: learningsteps-api
+  namespaceSelector:
+    matchNames:
+      - learningsteps
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
